@@ -1,4 +1,55 @@
-export function Instagram({ size = 24, className = "" }: { size?: number | string; className?: string }) {
+export function BrandMark({ size = 34, className = '' }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect width="64" height="64" rx="18" fill="#13221E" />
+      <rect
+        x="4"
+        y="4"
+        width="56"
+        height="56"
+        rx="15"
+        stroke="#E3B45A"
+        strokeOpacity="0.55"
+        strokeWidth="2"
+      />
+      <path
+        d="M16 44V20L24.5 34L32 21L39.5 34L48 20V44"
+        stroke="#F5F3EC"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="48" cy="15.5" r="3" fill="#E3B45A" />
+    </svg>
+  );
+}
+
+export function TikTok({ size = 20, className = '' }: { size?: number | string; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+    </svg>
+  );
+}
+
+export function Instagram({ size = 20, className = '' }: { size?: number | string; className?: string }) {
   return (
     <svg
       width={size}
@@ -18,7 +69,7 @@ export function Instagram({ size = 24, className = "" }: { size?: number | strin
   );
 }
 
-export function Youtube({ size = 24, className = "" }: { size?: number | string; className?: string }) {
+export function Youtube({ size = 20, className = '' }: { size?: number | string; className?: string }) {
   return (
     <svg
       width={size}
@@ -37,7 +88,7 @@ export function Youtube({ size = 24, className = "" }: { size?: number | string;
   );
 }
 
-export function Facebook({ size = 24, className = "" }: { size?: number | string; className?: string }) {
+export function Facebook({ size = 20, className = '' }: { size?: number | string; className?: string }) {
   return (
     <svg
       width={size}

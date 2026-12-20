@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight, MessageCircle, Phone, Mail } from 'lucide-react';
-import { Instagram, Youtube, Facebook } from '@/components/ui/Icons';
+import { BrandMark, TikTok, Instagram, Youtube, Facebook } from '@/components/ui/Icons';
 import { navLinks, contactInfo } from '@/data/content';
 
 export function Navbar() {
@@ -10,36 +10,33 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    document.body.style.overflow = menuOpen ? 'hidden' : 'unset';
     return () => {
       document.body.style.overflow = 'unset';
     };
   }, [menuOpen]);
 
-  // Close mobile menu on resize to desktop
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 768) setMenuOpen(false); };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMenuOpen(false);
+    };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  // Active section detection via IntersectionObserver
   useEffect(() => {
     const ids = navLinks.map((l) => l.href.replace('#', ''));
     const obs = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) setActiveSection(e.target.id); });
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActiveSection(e.target.id);
+        });
       },
       { threshold: 0.3, rootMargin: '-64px 0px 0px 0px' }
     );
@@ -52,8 +49,7 @@ export function Navbar() {
 
   const scrollTo = (href: string) => {
     setMenuOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -61,218 +57,193 @@ export function Navbar() {
       <motion.header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#080808]/95 backdrop-blur-md border-b border-white/[0.08] shadow-lg'
+            ? 'bg-brand-deep/88 backdrop-blur-xl border-b border-brand-cream/10 shadow-[0_14px_36px_-16px_rgba(0,0,0,0.65)]'
             : 'bg-transparent'
         }`}
-        initial={{ y: -80, opacity: 0 }}
+        initial={{ y: -70, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="container-varga">
-          <nav className="flex items-center justify-between h-16 sm:h-20 w-full gap-2">
-            {/* Logo */}
+        <div className="container-site">
+          <nav className="flex items-center justify-between h-18 sm:h-20 w-full gap-4 py-3">
+            {/* Brand Wordmark */}
             <button
               onClick={() => scrollTo('#home')}
-              className="flex items-center gap-2 sm:gap-3 group text-left touch-manipulation flex-shrink-0"
-              aria-label="VARGA — go to home"
+              className="flex items-center gap-2.5 sm:gap-3 group text-left flex-shrink-0"
+              aria-label="Matheesha Mihisara — go to home"
             >
-              <img
-                src={`${import.meta.env.BASE_URL}varga-logo.png`}
-                alt="VARGA Logo"
-                className="h-8 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-              <span className="font-display text-xl sm:text-2xl tracking-widest text-varga-white group-hover:text-varga-red transition-colors duration-200 select-none">
-                VARGA
-              </span>
+              <div className="transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-3deg]">
+                <BrandMark size={36} />
+              </div>
+              <div className="leading-none">
+                <span className="block font-display text-lg sm:text-xl tracking-[0.14em] text-brand-cream group-hover:text-brand-gold transition-colors">
+                  MATHEESHA
+                </span>
+                <span className="block font-heading text-[9px] tracking-[0.26em] uppercase text-brand-pistachio">
+                  Mihisara
+                </span>
+              </div>
             </button>
 
-            {/* Desktop Nav */}
-            <ul className="hidden md:flex items-center gap-8">
-              {navLinks.map((link) => (
-                <li key={link.href}>
+            {/* Desktop Nav with editorial dot separators (inspired by web sample) */}
+            <ul className="hidden lg:flex items-center gap-4">
+              {navLinks.map((link, idx) => (
+                <li key={link.href} className="flex items-center gap-4">
                   <button
                     onClick={() => scrollTo(link.href)}
-                    className={`font-heading text-xs tracking-widest uppercase transition-colors duration-200 ${
+                    className={`font-heading text-xs tracking-[0.12em] uppercase transition-colors duration-200 ${
                       activeSection === link.href.replace('#', '')
-                        ? 'text-varga-red font-bold'
-                        : 'text-varga-muted hover:text-varga-white font-semibold'
+                        ? 'text-brand-gold font-bold'
+                        : 'text-brand-cream/85 hover:text-brand-gold font-medium'
                     }`}
-                    style={{ letterSpacing: '0.12em' }}
                   >
                     {link.label}
                   </button>
+                  {idx < navLinks.length - 1 && (
+                    <span
+                      className="w-1 h-1 rounded-full bg-brand-cream/35"
+                      aria-hidden="true"
+                    />
+                  )}
                 </li>
               ))}
             </ul>
 
-            {/* CTA + Mobile Controls */}
-            <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0">
-              {/* Desktop Start Project Button - Strictly hidden on mobile */}
+            {/* CTA & Mobile controls */}
+            <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
               <button
                 onClick={() => scrollTo('#contact')}
-                className="!hidden md:!inline-flex btn-primary text-xs py-3 px-5 flex-shrink-0"
+                className="hidden lg:inline-flex btn-solid-gold py-2.5 px-5 text-[11px]"
               >
-                Start a Project
+                <span>Start a Project</span>
                 <ArrowUpRight size={14} />
               </button>
 
-              {/* Mobile Quick WhatsApp Chip */}
               <a
                 href={contactInfo.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="md:hidden flex items-center gap-1.5 bg-[#25D366]/15 hover:bg-[#25D366]/25 active:scale-95 text-[#25D366] border border-[#25D366]/35 px-2.5 py-1.5 rounded-full text-[11px] font-heading font-semibold tracking-wider uppercase transition-all touch-manipulation flex-shrink-0"
+                className="lg:hidden flex items-center gap-1.5 bg-brand-gold text-brand-deep px-3 py-1.5 rounded-full text-[11px] font-heading font-bold tracking-wider uppercase active:scale-95 transition-all"
                 aria-label="Chat on WhatsApp"
               >
-                <MessageCircle size={14} className="fill-current" />
+                <MessageCircle size={13} className="fill-current" />
                 <span>Chat</span>
               </a>
 
-              {/* Hamburger Button */}
               <button
-                className="md:hidden text-varga-white p-2 -mr-1 rounded-lg border border-white/10 active:scale-95 transition-all touch-manipulation flex items-center justify-center bg-white/[0.04] flex-shrink-0"
+                className="lg:hidden text-brand-cream p-2.5 rounded-full border border-brand-cream/20 bg-brand-deep/55 backdrop-blur-md active:scale-95 transition-all"
                 onClick={() => setMenuOpen((p) => !p)}
                 aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen}
               >
-                {menuOpen ? <X size={20} /> : <Menu size={20} />}
+                {menuOpen ? <X size={19} /> : <Menu size={19} />}
               </button>
             </div>
           </nav>
         </div>
       </motion.header>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="fixed inset-0 z-[60] bg-[#080808]/98 backdrop-blur-2xl flex flex-col justify-between overflow-y-auto px-5 py-6 sm:p-8"
-            initial={{ opacity: 0, y: -20 }}
+            className="fixed inset-0 z-[60] bg-brand-deep/98 backdrop-blur-2xl flex flex-col justify-between overflow-y-auto px-6 py-6"
+            initial={{ opacity: 0, y: -18 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            exit={{ opacity: 0, y: -18 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
-            {/* Top Bar inside menu */}
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+            <div className="flex items-center justify-between border-b border-brand-cream/10 pb-4">
               <div className="flex items-center gap-3">
-                <img
-                  src={`${import.meta.env.BASE_URL}varga-logo.png`}
-                  alt="VARGA Logo"
-                  className="h-9 w-auto object-contain"
-                />
-                <span className="font-display text-2xl tracking-widest text-varga-white">
-                  VARGA
-                </span>
+                <BrandMark size={36} />
+                <div className="leading-none">
+                  <span className="block font-display text-xl tracking-[0.14em] text-brand-cream">
+                    MATHEESHA
+                  </span>
+                  <span className="block font-heading text-[9px] tracking-[0.26em] uppercase text-brand-pistachio">
+                    Mihisara
+                  </span>
+                </div>
               </div>
               <button
                 onClick={() => setMenuOpen(false)}
-                className="text-varga-muted hover:text-varga-white p-2 rounded-lg border border-white/10 active:scale-90 transition-all touch-manipulation"
+                className="text-brand-cream p-2.5 rounded-full border border-brand-cream/15 hover:border-brand-gold transition-colors"
                 aria-label="Close menu"
               >
-                <X size={22} />
+                <X size={20} />
               </button>
             </div>
 
-            {/* Navigation Links */}
-            <div className="py-6 sm:py-8 my-auto">
-              <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-varga-red font-semibold mb-4">
+            <div className="py-8 my-auto">
+              <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-brand-gold font-semibold mb-4">
                 Navigation
               </p>
-              <ul className="flex flex-col gap-4 sm:gap-5">
+              <ul className="flex flex-col gap-3">
                 {navLinks.map((link, i) => (
                   <motion.li
                     key={link.href}
                     initial={{ opacity: 0, x: -16 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                    className="w-full"
+                    transition={{ delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <button
                       onClick={() => scrollTo(link.href)}
-                      className={`font-display text-2xl sm:text-3xl tracking-widest transition-colors flex items-center justify-between w-full text-left py-1 touch-manipulation ${
+                      className={`font-display text-3xl tracking-[0.1em] transition-colors flex items-center justify-between w-full text-left py-1.5 ${
                         activeSection === link.href.replace('#', '')
-                          ? 'text-varga-red'
-                          : 'text-varga-white hover:text-varga-red'
+                          ? 'text-brand-gold'
+                          : 'text-brand-cream hover:text-brand-gold'
                       }`}
                     >
                       <span>{link.label}</span>
-                      <span className="font-mono text-xs text-varga-muted/70">0{i + 1}</span>
+                      <span className="font-mono text-xs text-brand-muted">0{i + 1}</span>
                     </button>
                   </motion.li>
                 ))}
               </ul>
             </div>
 
-            {/* Direct Contact & Social Area inside Menu */}
-            <div className="pt-5 border-t border-white/[0.08] flex flex-col gap-4">
-              {/* Quick Contact Buttons Row */}
+            <div className="pt-5 border-t border-brand-cream/10 flex flex-col gap-4">
               <div className="grid grid-cols-2 gap-2.5">
                 <a
                   href={contactInfo.whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#25D366] py-3 rounded text-xs font-heading font-semibold tracking-wider uppercase active:scale-95 transition-all touch-manipulation"
+                  className="btn-solid-gold py-3 text-[11px]"
                 >
-                  <MessageCircle size={15} className="fill-current" />
+                  <MessageCircle size={14} className="fill-current" />
                   <span>WhatsApp</span>
                 </a>
                 <a
                   href={`tel:${contactInfo.whatsapp.replace(/\s+/g, '')}`}
-                  className="flex items-center justify-center gap-2 bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-varga-white py-3 rounded text-xs font-heading font-semibold tracking-wider uppercase active:scale-95 transition-all touch-manipulation"
+                  className="btn-outline-cream py-3 text-[11px]"
                 >
                   <Phone size={14} />
-                  <span>Call Us</span>
+                  <span>Call</span>
                 </a>
               </div>
 
-              {/* Start Project CTA Button */}
-              <button
-                onClick={() => scrollTo('#contact')}
-                className="btn-primary w-full justify-center py-3.5 text-xs tracking-widest active:scale-98 touch-manipulation"
-              >
-                Start a Project
-                <ArrowUpRight size={15} />
-              </button>
-
-              {/* Social Channels Row */}
-              <div className="flex items-center justify-between pt-2">
-                <div className="flex items-center gap-3">
-                  <a
-                    href={contactInfo.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 border border-white/10 flex items-center justify-center text-varga-muted hover:text-varga-red hover:border-varga-red active:scale-90 transition-all rounded"
-                    aria-label="Instagram"
-                  >
-                    <Instagram size={15} />
-                  </a>
-                  <a
-                    href={contactInfo.youtube}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 border border-white/10 flex items-center justify-center text-varga-muted hover:text-varga-red hover:border-varga-red active:scale-90 transition-all rounded"
-                    aria-label="YouTube"
-                  >
-                    <Youtube size={15} />
-                  </a>
-                  <a
-                    href={contactInfo.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 border border-white/10 flex items-center justify-center text-varga-muted hover:text-varga-red hover:border-varga-red active:scale-90 transition-all rounded"
-                    aria-label="Facebook"
-                  >
-                    <Facebook size={15} />
-                  </a>
-                  <a
-                    href={`mailto:${contactInfo.email}`}
-                    className="w-9 h-9 border border-white/10 flex items-center justify-center text-varga-muted hover:text-varga-red hover:border-varga-red active:scale-90 transition-all rounded"
-                    aria-label="Email"
-                  >
-                    <Mail size={15} />
-                  </a>
+              <div className="flex items-center justify-between pt-1">
+                <div className="flex items-center gap-2.5">
+                  {[
+                    { href: contactInfo.tiktok, label: 'TikTok', icon: <TikTok size={15} /> },
+                    { href: contactInfo.instagram, label: 'Instagram', icon: <Instagram size={15} /> },
+                    { href: contactInfo.youtube, label: 'YouTube', icon: <Youtube size={15} /> },
+                    { href: contactInfo.facebook, label: 'Facebook', icon: <Facebook size={15} /> },
+                    { href: `mailto:${contactInfo.email}`, label: 'Email', icon: <Mail size={15} /> },
+                  ].map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target={item.href.startsWith('mailto:') ? undefined : '_blank'}
+                      rel={item.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                      aria-label={item.label}
+                      className="w-9 h-9 rounded-full border border-brand-cream/20 flex items-center justify-center text-brand-mist hover:text-brand-gold hover:border-brand-gold transition-colors"
+                    >
+                      {item.icon}
+                    </a>
+                  ))}
                 </div>
-                <span className="font-heading text-[10px] text-varga-muted tracking-widest uppercase">
+                <span className="font-heading text-[10px] text-brand-muted tracking-widest uppercase">
                   Sri Lanka
                 </span>
               </div>

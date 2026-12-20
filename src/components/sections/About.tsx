@@ -1,164 +1,187 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
-import { Instagram } from '@/components/ui/Icons';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import { TikTok, Instagram, Youtube, Facebook } from '@/components/ui/Icons';
 import { Reveal } from '@/components/ui/Reveal';
-import { founderInfo, contactInfo } from '@/data/content';
+import { Tilt3D } from '@/components/ui/Tilt3D';
+import { creatorInfo, contactInfo } from '@/data/content';
 
 export function About() {
   return (
-    <section id="about" className="section-padding overflow-hidden bg-[#080808]" aria-labelledby="about-heading">
-      <div className="container-varga">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+    <section
+      id="about"
+      className="section-padding bg-brand-pine relative overflow-hidden border-t border-brand-cream/10"
+      aria-labelledby="about-heading"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-1/3 w-[380px] h-[380px] rounded-full bg-brand-sage/20 blur-[120px]"
+      />
 
-          {/* Left — Creator Visual Panel */}
-          <Reveal direction="left" className="relative order-2 lg:order-1 pt-4 sm:pt-6 pr-2 sm:pr-0">
-            {/* Visual Frame */}
-            <div className="relative aspect-[4/5] sm:aspect-[3/4] max-w-md mx-auto lg:mx-0 w-full overflow-hidden border border-white/[0.1] rounded-sm shadow-2xl bg-[#111111] group">
-              {/* Founder Image */}
-              <img
-                src={`${import.meta.env.BASE_URL}founder-about.jpg`}
-                alt="Matheesha Mihisara — Founder & Creative Mind behind VARGA"
-                className="w-full h-full object-cover object-top filter brightness-[0.95] contrast-[1.05] transition-transform duration-700 ease-out group-hover:scale-105"
-              />
+      <div className="container-site relative z-10">
+        <div className="grid lg:grid-cols-[0.92fr_1.08fr] gap-12 lg:gap-20 items-center">
+          {/* Left — 3D Layered Creator Portrait Showcase */}
+          <Reveal direction="left" className="relative order-2 lg:order-1 pb-6 sm:pb-0">
+            <div className="relative max-w-md mx-auto lg:mx-0">
+              {/* Secondary floating depth portrait behind main card */}
+              <motion.div
+                className="hidden sm:block absolute -right-10 -bottom-8 w-36 aspect-[3/4] rounded-2xl overflow-hidden border-2 border-brand-gold/50 shadow-2xl z-20"
+                animate={{ y: [0, -8, 0] }}
+                transition={{ repeat: Infinity, duration: 5.5, ease: 'easeInOut' }}
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}matheesha-hero-portrait.jpg`}
+                  alt="Matheesha Mihisara studio portrait"
+                  className="w-full h-full object-cover object-top"
+                />
+              </motion.div>
 
-              {/* Cinematic Vignette Overlay */}
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background: 'linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.5) 45%, rgba(8,8,8,0.1) 100%)',
-                }}
-              />
-
-              {/* Creator Card over bottom of image */}
-              <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 backdrop-blur-[3px] bg-gradient-to-t from-[#080808] to-transparent">
-                <div className="flex items-center gap-2 mb-1.5">
-                  <span className="w-2 h-2 rounded-full bg-varga-red animate-pulse" />
-                  <p className="font-heading text-varga-red text-[10px] sm:text-[11px] tracking-[0.25em] uppercase font-bold">
-                    Creator &amp; Visionary
-                  </p>
+              <Tilt3D maxTilt={8} scaleOnHover={1.015} className="rounded-tl-[96px] rounded-tr-[28px] rounded-b-[28px]">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-tl-[96px] rounded-tr-[28px] rounded-b-[28px] border border-brand-cream/20 depth-shadow bg-brand-deep preserve-3d">
+                  <img
+                    src={`${import.meta.env.BASE_URL}matheesha-suit-portrait.jpg`}
+                    alt="Matheesha Mihisara — Photographer, Filmmaker and Visual Designer"
+                    className="w-full h-full object-cover object-top"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-brand-deep/92 via-brand-deep/20 to-transparent"
+                  />
+                  <div
+                    className="absolute bottom-0 left-0 right-0 p-6 sm:p-7 sm:pr-32"
+                    style={{ transform: 'translateZ(26px)' }}
+                  >
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse" />
+                      <p className="font-heading text-brand-gold text-[10px] tracking-[0.22em] uppercase font-bold">
+                        Creator &amp; Director
+                      </p>
+                    </div>
+                    <h3 className="font-display text-brand-cream text-3xl tracking-wide leading-none mb-1.5">
+                      {creatorInfo.name}
+                    </h3>
+                    <p className="font-heading text-brand-mist text-[10px] sm:text-[11px] tracking-[0.14em] uppercase leading-snug">
+                      {creatorInfo.role}
+                    </p>
+                  </div>
                 </div>
+              </Tilt3D>
 
-                <h3 className="font-display text-varga-white text-2xl sm:text-3xl tracking-wide leading-tight mb-1">
-                  Matheesha Mihisara
-                </h3>
-                <p className="font-heading text-varga-muted text-xs tracking-wider uppercase mb-3">
-                  Creative Mind behind VARGA
-                </p>
-
-                {/* Core Disciplines Chips */}
-                <div className="flex flex-wrap gap-1.5">
-                  {founderInfo.skills.slice(0, 4).map((skill) => (
-                    <span
-                      key={skill}
-                      className="font-heading text-[10px] tracking-wider uppercase text-white/80 bg-white/[0.08] border border-white/[0.1] px-2.5 py-0.5 rounded-sm"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+              {/* Floating SL Stamp */}
+              <motion.div
+                className="absolute -top-4 -left-3 sm:-left-6 bg-brand-gold text-brand-deep px-4 py-3 rounded-2xl shadow-2xl z-20"
+                animate={{ y: [0, -6, 0] }}
+                transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut' }}
+              >
+                <div className="font-display text-2xl sm:text-3xl leading-none">SL</div>
+                <div className="font-heading text-[9px] font-bold tracking-[0.18em] uppercase mt-0.5">
+                  Sri Lanka
                 </div>
-              </div>
+              </motion.div>
             </div>
-
-            {/* Floating Origin Stamp */}
-            <motion.div
-              className="absolute -top-3 right-1 sm:-top-5 sm:-right-4 md:-right-6 bg-varga-red p-3 sm:p-5 w-20 h-20 sm:w-28 sm:h-28 flex flex-col justify-center shadow-2xl z-20 rounded-sm"
-              animate={{ y: [0, -6, 0] }}
-              transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-            >
-              <div className="font-display text-white text-2xl sm:text-4xl leading-none">SL</div>
-              <div className="font-heading text-white/90 text-[7px] sm:text-[9px] tracking-widest uppercase mt-0.5 sm:mt-1">
-                Sri Lanka
-              </div>
-            </motion.div>
           </Reveal>
 
-          {/* Right — Story & Bio */}
+          {/* Right — Authentic Story & Socials */}
           <div className="order-1 lg:order-2">
             <Reveal>
-              <div className="flex items-center gap-2 mb-3 sm:mb-4">
-                <Sparkles size={14} className="text-varga-red" />
-                <p className="font-heading text-varga-red text-xs font-semibold tracking-[0.25em] uppercase">
-                  About The Creator
-                </p>
+              <div className="inline-flex items-center gap-2 text-brand-gold font-heading text-xs font-semibold tracking-[0.24em] uppercase mb-3">
+                <Sparkles size={13} />
+                <span>About Me</span>
               </div>
             </Reveal>
 
-            <Reveal delay={0.1}>
+            <Reveal delay={0.08}>
               <h2
                 id="about-heading"
-                className="font-display text-varga-white red-accent leading-[0.95]"
-                style={{ fontSize: 'clamp(2.5rem, 6vw, 5.2rem)' }}
+                className="font-display text-brand-cream gold-accent headline-3d"
+                style={{ fontSize: 'clamp(2.8rem, 6vw, 5.1rem)', lineHeight: '0.94' }}
               >
-                THE CREATIVE MIND<br />BEHIND <span className="text-varga-red">VARGA.</span>
+                THE VISION BEHIND
+                <br />
+                <span className="text-brand-gold">MATHEESHA MIHISARA.</span>
               </h2>
             </Reveal>
 
-            {/* Introduction highlight */}
-            <Reveal delay={0.15} className="mt-8">
-              <div className="bg-white/[0.03] border-l-2 border-varga-red p-4 sm:p-5 rounded-r-sm">
-                <p className="font-heading text-varga-white text-base sm:text-lg font-medium leading-relaxed">
-                  &ldquo;Hi, I&apos;m <span className="text-varga-red font-semibold">Matheesha Mihisara</span>, the creative mind behind VARGA.&rdquo;
+            <Reveal delay={0.14} className="mt-7">
+              <div className="bg-brand-deep/55 border-l-4 border-brand-gold p-4 sm:p-5 rounded-r-2xl backdrop-blur-sm">
+                <p className="font-heading text-brand-cream text-sm sm:text-base md:text-lg font-medium leading-relaxed">
+                  &ldquo;I&apos;m <span className="text-brand-gold font-bold">Matheesha Mihisara</span> — a
+                  visual creator focused on turning raw moments into timeless photography, cinematic reels, and bold design.&rdquo;
                 </p>
               </div>
             </Reveal>
 
-            {/* Story Paragraphs */}
-            <Reveal delay={0.2} className="mt-6">
-              <div className="space-y-4 font-body text-varga-muted text-sm sm:text-base leading-relaxed">
+            <Reveal delay={0.18} className="mt-6">
+              <div className="space-y-4 font-body text-brand-mist text-sm sm:text-base leading-relaxed">
                 <p>
-                  I&apos;m a passionate creative enthusiast interested in graphic design, photography,
-                  cinematography, video editing, filmmaking, and digital content creation. I love turning
-                  ideas into powerful visual experiences through creativity, technology, and storytelling.
+                  From candid night stories on Colombo streets and moody woodland portraits to
+                  layered Japanese-inspired poster artwork and short-form TikTok films, every
+                  project is built around emotion, atmosphere, and clean visual pacing.
                 </p>
                 <p>
-                  My vision is to create unique designs, build memorable brand identities, and produce
-                  cinematic content that inspires people. I&apos;m constantly exploring new creative techniques,
-                  AI-powered tools, and digital technologies to expand my skills and bring imaginative ideas to life.
-                </p>
-                <p>
-                  <strong className="text-varga-white font-medium">VARGA</strong> is more than just a brand —
-                  it&apos;s my creative identity, representing my passion, vision, and ambition to make a
-                  mark in the creative industry.
-                </p>
-                <p>
-                  I&apos;m on a journey to transform my creativity into meaningful work, collaborate with
-                  inspiring people, and build a brand that stands out through originality and innovation.
+                  I constantly experiment with color grading, typography, filmmaking, and modern
+                  AI-assisted creative tools — combining classic storytelling with fresh digital
+                  craft so every client and collaborator walks away with visuals that stand out.
                 </p>
               </div>
             </Reveal>
 
-            {/* Creator Motto Banner */}
-            <Reveal delay={0.25} className="mt-7">
-              <div className="border border-white/[0.08] bg-[#101010] p-4 sm:p-5 rounded-sm">
-                <p className="font-heading text-varga-red text-[10px] tracking-[0.25em] uppercase font-semibold mb-1">
-                  Creative Philosophy
+            {/* Skill Chips */}
+            <Reveal delay={0.22} className="mt-6 flex flex-wrap gap-2">
+              {creatorInfo.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="font-heading text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-brand-pistachio bg-brand-deep/65 border border-brand-cream/15 px-3.5 py-1.5 rounded-full"
+                >
+                  {skill}
+                </span>
+              ))}
+            </Reveal>
+
+            {/* Philosophy Banner */}
+            <Reveal delay={0.26} className="mt-7">
+              <div className="depth-card rounded-2xl p-5">
+                <p className="font-heading text-brand-gold text-[10px] tracking-[0.22em] uppercase font-semibold mb-1">
+                  Creative Motto
                 </p>
-                <p className="font-display text-varga-white text-xl sm:text-2xl md:text-3xl tracking-wide">
-                  Think creatively. Create differently. Make it memorable.
+                <p className="font-display text-brand-cream text-2xl sm:text-3xl tracking-wide leading-tight">
+                  {creatorInfo.motto}
                 </p>
               </div>
             </Reveal>
 
-            {/* Action Buttons */}
-            <Reveal delay={0.3} className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            {/* Actions */}
+            <Reveal delay={0.3} className="mt-8 flex flex-wrap items-center gap-3.5">
               <button
-                onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                className="btn-primary justify-center py-3.5 px-6 text-xs tracking-wider uppercase active:scale-95 touch-manipulation"
+                onClick={() =>
+                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+                }
+                className="btn-pill-gold"
               >
-                Work With Matheesha
-                <ArrowUpRight size={15} />
+                <span>Work With Me</span>
+                <span className="pill-arrow">
+                  <ArrowRight size={15} strokeWidth={2.5} />
+                </span>
               </button>
 
-              <a
-                href={contactInfo.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline justify-center gap-2 py-3.5 px-5 text-xs font-heading font-semibold tracking-wider uppercase active:scale-95 touch-manipulation"
-                aria-label="Follow Matheesha Mihisara on Instagram"
-              >
-                <Instagram size={15} />
-                <span>Follow @matheesha.sk</span>
-              </a>
+              <div className="flex items-center gap-2">
+                {[
+                  { href: contactInfo.tiktok, label: 'TikTok', icon: <TikTok size={15} /> },
+                  { href: contactInfo.instagram, label: 'Instagram', icon: <Instagram size={15} /> },
+                  { href: contactInfo.youtube, label: 'YouTube', icon: <Youtube size={15} /> },
+                  { href: contactInfo.facebook, label: 'Facebook', icon: <Facebook size={15} /> },
+                ].map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="w-10 h-10 rounded-full border border-brand-cream/20 bg-brand-deep/55 flex items-center justify-center text-brand-mist hover:bg-brand-gold hover:border-brand-gold hover:text-brand-deep transition-all"
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
             </Reveal>
           </div>
         </div>

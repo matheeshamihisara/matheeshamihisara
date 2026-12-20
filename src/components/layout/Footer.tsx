@@ -1,5 +1,5 @@
 import { ArrowUp, Mail } from 'lucide-react';
-import { Instagram, Youtube, Facebook } from '@/components/ui/Icons';
+import { BrandMark, TikTok, Instagram, Youtube, Facebook } from '@/components/ui/Icons';
 import { navLinks, contactInfo } from '@/data/content';
 
 export function Footer() {
@@ -11,80 +11,70 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#080808] border-t border-white/[0.06] pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))]" role="contentinfo">
-      {/* Main footer content */}
-      <div className="container-varga py-14 sm:py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-10 md:gap-20">
-
+    <footer
+      className="bg-brand-deep border-t border-brand-cream/10 pb-[calc(2rem+env(safe-area-inset-bottom,0px))]"
+      role="contentinfo"
+    >
+      <div className="container-site py-14 sm:py-16 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_auto_auto] gap-10 md:gap-20">
           {/* Brand */}
           <div>
             <button
               onClick={scrollTop}
-              className="flex items-center gap-3 group mb-4 text-left active:scale-98 transition-all touch-manipulation"
-              aria-label="VARGA — back to top"
+              className="flex items-center gap-3 group mb-5 text-left"
+              aria-label="Matheesha Mihisara — back to top"
             >
-              <img
-                src={`${import.meta.env.BASE_URL}varga-logo.png`}
-                alt="VARGA Logo"
-                className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-              <span className="font-display text-2xl sm:text-3xl tracking-widest text-varga-white group-hover:text-varga-red transition-colors">
-                VARGA
-              </span>
+              <div className="transition-transform duration-300 group-hover:scale-105">
+                <BrandMark size={42} />
+              </div>
+              <div className="leading-none">
+                <span className="block font-display text-2xl sm:text-3xl tracking-[0.14em] text-brand-cream group-hover:text-brand-gold transition-colors">
+                  MATHEESHA MIHISARA
+                </span>
+                <span className="block font-heading text-[10px] tracking-[0.24em] uppercase text-brand-pistachio mt-0.5">
+                  Photography · Filmmaking · Design
+                </span>
+              </div>
             </button>
-            <p className="font-body text-varga-muted text-xs sm:text-sm leading-relaxed max-w-sm mb-6">
-              A creative studio based in Sri Lanka — turning ideas into visual impact through
-              photography, filmmaking, design, and digital storytelling.
+
+            <p className="font-body text-brand-mist/85 text-xs sm:text-sm leading-relaxed max-w-sm mb-6">
+              Visual storyteller based in Sri Lanka — creating atmospheric portraits, Colombo
+              night photography, cinematic TikTok reels, and bold poster design.
             </p>
-            <div className="flex gap-2.5">
-              <a
-                href={contactInfo.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 border border-white/[0.1] bg-white/[0.02] rounded-sm flex items-center justify-center text-varga-muted hover:border-varga-red hover:text-varga-red active:scale-95 transition-all touch-manipulation"
-                aria-label="VARGA on YouTube"
-              >
-                <Youtube size={16} />
-              </a>
-              <a
-                href={contactInfo.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 border border-white/[0.1] bg-white/[0.02] rounded-sm flex items-center justify-center text-varga-muted hover:border-varga-red hover:text-varga-red active:scale-95 transition-all touch-manipulation"
-                aria-label="VARGA on Facebook"
-              >
-                <Facebook size={16} />
-              </a>
-              <a
-                href={contactInfo.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 border border-white/[0.1] bg-white/[0.02] rounded-sm flex items-center justify-center text-varga-muted hover:border-varga-red hover:text-varga-red active:scale-95 transition-all touch-manipulation"
-                aria-label="VARGA on Instagram"
-              >
-                <Instagram size={16} />
-              </a>
-              <a
-                href={`mailto:${contactInfo.email}`}
-                className="w-10 h-10 border border-white/[0.1] bg-white/[0.02] rounded-sm flex items-center justify-center text-varga-muted hover:border-varga-red hover:text-varga-red active:scale-95 transition-all touch-manipulation"
-                aria-label={`Email VARGA at ${contactInfo.email}`}
-              >
-                <Mail size={16} />
-              </a>
+
+            <div className="flex flex-wrap gap-2.5">
+              {[
+                { href: contactInfo.tiktok, label: 'TikTok', icon: <TikTok size={16} /> },
+                { href: contactInfo.instagram, label: 'Instagram', icon: <Instagram size={16} /> },
+                { href: contactInfo.youtube, label: 'YouTube', icon: <Youtube size={16} /> },
+                { href: contactInfo.facebook, label: 'Facebook', icon: <Facebook size={16} /> },
+                { href: `mailto:${contactInfo.email}`, label: 'Email', icon: <Mail size={16} /> },
+              ].map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={social.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                  className="w-10 h-10 rounded-full border border-brand-cream/18 bg-brand-forest/60 flex items-center justify-center text-brand-mist hover:border-brand-gold hover:text-brand-gold hover:-translate-y-0.5 transition-all"
+                  aria-label={`Matheesha Mihisara on ${social.label}`}
+                >
+                  {social.icon}
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Navigation */}
           <div>
-            <p className="font-heading text-varga-white text-xs font-semibold tracking-[0.15em] uppercase mb-4 sm:mb-5">
-              Navigation
+            <p className="font-heading text-brand-gold text-xs font-semibold tracking-[0.18em] uppercase mb-5">
+              Explore
             </p>
             <ul className="space-y-2.5">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <button
                     onClick={() => scrollTo(link.href)}
-                    className="font-body text-varga-muted text-xs sm:text-sm hover:text-varga-white py-1 transition-colors touch-manipulation block w-full text-left"
+                    className="font-body text-brand-mist text-xs sm:text-sm hover:text-brand-gold py-0.5 transition-colors block w-full text-left"
                   >
                     {link.label}
                   </button>
@@ -93,24 +83,24 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Services shortlist */}
+          {/* Craft */}
           <div>
-            <p className="font-heading text-varga-white text-xs font-semibold tracking-[0.15em] uppercase mb-4 sm:mb-5">
+            <p className="font-heading text-brand-gold text-xs font-semibold tracking-[0.18em] uppercase mb-5">
               Services
             </p>
             <ul className="space-y-2.5">
               {[
-                'Cinematography',
                 'Photography',
+                'Cinematography',
                 'Video Editing',
-                'Brand Identity',
-                'Social Media',
-                'AI Visuals',
+                'Poster & Graphic Design',
+                'TikTok & Reels',
+                'AI Concept Visuals',
               ].map((s) => (
                 <li key={s}>
                   <button
                     onClick={() => scrollTo('#services')}
-                    className="font-body text-varga-muted text-xs sm:text-sm hover:text-varga-white py-1 transition-colors touch-manipulation block w-full text-left"
+                    className="font-body text-brand-mist text-xs sm:text-sm hover:text-brand-gold py-0.5 transition-colors block w-full text-left"
                   >
                     {s}
                   </button>
@@ -121,24 +111,24 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-white/[0.05]">
-        <div className="container-varga py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-body text-varga-muted text-xs text-center sm:text-left">
-            © {year} VARGA Creative Studio. Founded &amp; Directed by{' '}
-            <span className="text-varga-white font-medium">Matheesha Mihisara</span>. Based in Sri Lanka.
+      {/* Bottom Bar */}
+      <div className="border-t border-brand-cream/10">
+        <div className="container-site py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="font-body text-brand-muted text-xs text-center sm:text-left">
+            © {year}{' '}
+            <span className="text-brand-cream font-medium">Matheesha Mihisara</span>.
+            All visuals &amp; stories crafted in Sri Lanka.
           </p>
 
-          {/* Back to top */}
           <button
             onClick={scrollTop}
-            className="flex items-center gap-2 font-heading text-varga-muted text-[11px] tracking-widest uppercase hover:text-varga-white transition-colors group active:scale-95 touch-manipulation"
+            className="flex items-center gap-2.5 font-heading text-brand-mist text-[11px] tracking-[0.16em] uppercase hover:text-brand-gold transition-colors group"
             aria-label="Back to top"
           >
             <span>Back to Top</span>
-            <div className="w-7 h-7 border border-white/[0.1] group-hover:border-varga-red flex items-center justify-center transition-colors rounded-sm">
-              <ArrowUp size={13} className="group-hover:text-varga-red transition-colors" />
-            </div>
+            <span className="w-8 h-8 rounded-full border border-brand-cream/20 group-hover:border-brand-gold group-hover:bg-brand-gold group-hover:text-brand-deep flex items-center justify-center transition-all">
+              <ArrowUp size={13} />
+            </span>
           </button>
         </div>
       </div>
